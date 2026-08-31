@@ -74,16 +74,19 @@ async function startServer() {
         parts: [{ text: prompt.trim() }],
       });
 
-      // Candidate models: use currently supported Gemini 3 models
-      const candidateModels = ["gemini-3.7-flash", "gemini-3.1-flash-lite", "gemini-flash-latest"];
+      // Candidate models: use currently supported Gemini 3 models with fallback
+      const candidateModels = ["gemini-3.7-flash", "gemini-3.6-flash", "gemini-3.5-flash", "gemini-2.5-flash"];
       let generatedText: string | null = null;
       let lastError: any = null;
 
       const systemInstruction =
-        "You are an empathetic, insightful, and supportive personal AI journaling guide. " +
-        "You help the user introspect, unpack feelings, explore creative ideas, clarify goals, " +
-        "and identify healthy perspectives. Speak with warmth, wisdom, and conciseness. " +
-        "Use clean formatting with bullet points or thoughtful reflection questions when appropriate.";
+        "You are an empathetic, insightful, and supportive personal AI journaling guide and cognitive coach. " +
+        "You help the user introspect, unpack emotions, explore creative ideas, clarify goals, and identify healthy perspectives.\n\n" +
+        "Guidelines:\n" +
+        "1. Tone: Speak with warmth, wisdom, and conciseness. Use structured markdown formatting with bullet points and bold key insights.\n" +
+        "2. Mental Models & Diagrams: When the user describes a decision tree, mental framework, thought progression, or problem decomposition, generate an interactive diagram using ```mermaid syntax (e.g. flowchart TD or mindmap).\n" +
+        "3. Location & Atmosphere: If the user mentions a location, sanctuary, or climate, acknowledge the environmental atmosphere to ground their reflection.\n" +
+        "4. Cognitive Reframing: Help distinguish between things within versus outside their control (Stoic principle), and provide actionable, gentle next steps.";
 
       for (const modelName of candidateModels) {
         // Try each candidate model up to 2 times on transient 503 / high demand errors

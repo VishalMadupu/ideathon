@@ -1,7 +1,7 @@
 {
   "name": "Personal Gemini Journal",
-  "description": "An encrypted, secure personal AI journal powered by Gemini.",
-  "requestFramePermissions": ["microphone"],
+  "description": "An encrypted, location-aware personal AI journal and cognitive analytics platform powered by Gemini.",
+  "requestFramePermissions": ["microphone", "geolocation"],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
 
